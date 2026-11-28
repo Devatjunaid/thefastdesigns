@@ -76,7 +76,7 @@ Many phones can take scrolling screenshots, but when they can’t, combining sev
 
 Watch the dimensions. Five 4000-pixel photos side by side make a 20,000-pixel-wide image, which is far beyond what anyone needs and too large for some apps. Browsers also limit canvas sizes, and the limits vary by browser and device; mobile Safari is especially strict about total canvas area. Our tool caps the output at 12,000 pixels on the longest side for reliability. For web use, resize the result with an [image resizer](/tools/image-resizer/).
 
-## Accessibility
+## Alt text for comparison images
 
 When a combined image is used on a website, describe what is being compared in the alt text, not just “before and after”. For example: “Kitchen before renovation with dark wood cabinets, and after with white cabinets and open shelving.” If the comparison is important, consider showing the images separately in HTML with captions, which also adapts better to mobile layouts.
 
@@ -196,7 +196,7 @@ The image is exported with its corners already rounded, usually with transparent
 
 Our [rounded corners tool](/tools/rounded-corners-image/) creates these files, with optional borders and a circle crop.
 
-## Comparison
+## CSS radius versus baked-in corners
 
 | Aspect | CSS border-radius | Baked-in corners |
 |---|---|---|
@@ -331,7 +331,7 @@ Don’t use duotone where accurate color matters, such as product photos of clot
 
 On websites you can approximate duotone without editing images, for example by combining `filter: grayscale(1)` with blend modes over a colored background, or using an SVG `feColorMatrix` / `feComponentTransfer` filter, which can apply a true gradient map. These are useful for hover effects and themes, but exported images are more predictable across browsers and work in email and social media.
 
-## Accessibility notes
+## Alt text and contrast on duotone images
 
 Duotone changes how images look but not what they mean, so alt text should still describe the content, not the effect. If text sits on a duotone image, check contrast against the lightest color in the area behind the text.
 

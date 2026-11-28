@@ -92,7 +92,7 @@ Paragraphs need visible separation, typically equal to the line height or a bit 
 
 On phones, line length is naturally short (around 35–45 characters at 16px across a 360–390px screen), which is fine. Don’t shrink body text below 16px to fit more characters; it hurts readability and can trigger zooming on input fields in iOS. Keep line height around 1.5 and generous side padding of at least 16px.
 
-## A quick recipe
+## Starting values for body text
 
 1. Body text 16–18px, line height 1.5–1.6 (unitless).
 2. Line length capped at about 60–70ch.
@@ -108,7 +108,7 @@ title: CSS Viewport Units Explained: vw, vh, vmin, vmax, dvh, svh and lvh
 desc: How viewport units work, converting vw and vh to pixels, the mobile 100vh problem and the dvh/svh/lvh fix, why 100vw causes horizontal scroll, and container query units.
 keywords: vw to px, viewport units, 100vh mobile, dvh svh lvh, vw vh css, container query units
 ###
-Viewport units let you size things relative to the browser window instead of a parent element: a hero that fills the screen, a heading that grows with the window, a panel that’s always half the screen tall. They’re powerful and easy to use, but they come with two well-known traps, one on mobile and one on desktop.
+Viewport units let you size things relative to the browser window instead of a parent element: a hero that fills the screen, a heading that grows with the window, a panel that’s always half the screen tall. They’re easy to use, but they come with two well-known traps, one on mobile and one on desktop.
 
 ## The basic units
 
@@ -196,7 +196,7 @@ Set `container-type: inline-size` on the parent, and children can size text and 
 
 Percentage heights often “don’t work” because the parent has no explicit height. Viewport units sidestep this, which is why `min-height: 100vh` became the go-to way to make full-height layouts.
 
-## Practical recipes
+## Hero sections, sticky footers and fluid gaps
 
 - **Full-screen hero on mobile:** `min-height: 100svh;` (with a `100vh` fallback).
 - **Sticky footer layout:** body as a flex column with `min-height: 100dvh`, main content `flex: 1`.

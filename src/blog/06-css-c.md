@@ -95,7 +95,7 @@ Generous whitespace on desktop and compact spacing on phones, without breakpoint
 
 When a component can appear in a narrow sidebar or a wide main column, sizing it by the viewport doesn’t make sense. Container query units (`cqi`, `cqw`) work like vw but are relative to the nearest container with `container-type: inline-size`. Replace `vw` with `cqi` in the clamp formula and the component’s text scales with its own width.
 
-## Common mistakes
+## How fluid type goes wrong
 
 - **Pure vw font sizes.** Always use clamp() with rem limits.
 - **Too big a range.** 14px to 96px will look broken somewhere and fail zoom tests.
@@ -242,7 +242,7 @@ A progress bar shows how much is done and, ideally, how much is left.
 
 **Determinate versus indeterminate:** a determinate bar fills based on real progress; an indeterminate bar animates without a percentage. Use determinate whenever you can measure progress. Research on progress indicators has found that users prefer bars that speed up toward the end rather than slow down, so if you estimate, err toward finishing fast rather than getting stuck at 99%.
 
-## Comparison
+## Spinner, skeleton or progress bar?
 
 | Indicator | Best wait length | Shows how long? | Shows what’s coming? | Typical use |
 |---|---|---|---|---|
@@ -359,7 +359,7 @@ If you need a soft fade, such as an image that fades out at the bottom, use `mas
 
 `clip-path` only affects visibility. If you want text to wrap around a shape, combine it with `shape-outside` on a floated element: `shape-outside: circle(50%)` makes text flow around a circular image, magazine style.
 
-## Common pitfalls
+## Things clip-path quietly breaks
 
 - **Forgetting about content at the edges.** Clipping a card into a shape can cut off text near corners. Add padding or keep text in the middle.
 - **Using path() for responsive shapes.** `path()` uses pixel coordinates, so it doesn’t scale. Use polygon with percentages or an SVG `clipPath` with `clipPathUnits="objectBoundingBox"`.

@@ -73,7 +73,7 @@ On a website, `transform: rotate(90deg)` turns an element visually, and `scale(-
 
 Rotation in 90° steps fixes sideways photos. A slightly tilted horizon needs a small rotation, like 1.5°, followed by a crop to remove the angled corners. Small rotations always resample the image slightly, so do them once, on the original, and crop afterwards with an [image cropper](/tools/image-cropper/).
 
-## A practical checklist
+## Fixing a sideways photo for good
 
 1. If a photo looks sideways somewhere, it probably relies on an EXIF orientation tag.
 2. Rotate the pixels permanently and save; don’t just strip metadata.
@@ -104,6 +104,8 @@ data:[media type][;base64],[data]
 ```
 
 So `data:image/webp;base64,UklGR…` is a WebP image, inline.
+
+A real example: this site’s 192 × 192 PNG app icon is 3,297 bytes. As a data URI it becomes 4,418 characters, 22 of them for the `data:image/png;base64,` prefix and the rest exactly a third bigger than the file. Gzip on the server claws some of that back, but the inline copy can’t be cached separately from the page that contains it.
 
 ## Where data URIs help
 

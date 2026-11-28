@@ -102,7 +102,7 @@ Rotating it to `-135deg` when the menu opens makes a smooth open/close indicator
 - **Speech bubbles:** a rounded box plus a triangular tail from a pseudo-element, or a single clip-path polygon that includes the tail, which our [clip-path guide](/blog/css-clip-path-shapes-guide/) covers.
 - **Arrow breadcrumbs:** each step uses a right-pointing triangle on its right edge and a matching notch on its left. clip-path makes this a single polygon per step: `polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%)`.
 
-## Accessibility notes
+## Screen readers and forced-colors mode
 
 Decorative arrows should be invisible to assistive technology. Pseudo-elements with empty `content` aren’t announced, which is ideal. If you use an element or an SVG, add `aria-hidden="true"`.
 
@@ -209,7 +209,7 @@ Use this carefully. A visible scrollbar tells users that more content exists and
 - **Forced colors:** in Windows High Contrast mode, browsers use system colors for scrollbars. Don’t fight this.
 - **Keyboard scrolling** must still work. Scrollable regions that aren’t focusable may need `tabindex="0"` so keyboard users can scroll them, and an accessible name if they are significant regions.
 
-## Design tips
+## Which scrollbar style suits which context
 
 | Context | Suggested style |
 |---|---|
@@ -379,6 +379,20 @@ A few practical rules:
 - Resize from the original, not from an already-reduced copy.
 - Crop before resizing, so you keep as many useful pixels as possible.
 - Keep an untouched original; resizing down is destructive.
+
+## How much resizing alone saves
+
+Here are the same three 12-megapixel photos (4032 × 3024) resized to common widths with Chrome’s encoder, keeping the quality fixed at WebP 75 so only the dimensions change:
+
+| Width | Photo 1 | Photo 2 | Photo 3 |
+|---|---|---|---|
+| 4032 (original size) | 1.20 MB | 1.54 MB | 1.99 MB |
+| 2400 | 552 KB | 565 KB | 931 KB |
+| 1600 | 239 KB | 173 KB | 384 KB |
+| 1200 | 160 KB | 116 KB | 251 KB |
+| 800 | 67 KB | 52 KB | 100 KB |
+
+Halving the width roughly quarters the file, because the pixel count falls with the square of the width. Photo 3, a pine forest full of needles and bark, stays the heaviest at every size, while photo 2, a dog against a soft blurred background, is the lightest from 1600px down. Fine detail costs bytes at any resolution; out-of-focus areas are nearly free. For a blog column around 800 CSS pixels wide, a 1600px file covers 2× screens, and in this test that meant 170–390 KB instead of 1.6–2.4 MB.
 
 ## Resizing versus compressing versus converting
 

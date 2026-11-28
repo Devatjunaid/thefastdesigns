@@ -42,7 +42,7 @@ Radial gradients spread outward from a center point:
 background: radial-gradient(circle at 30% 40%, #e0a96d, #141414 70%);
 ```
 
-You can choose `circle` or `ellipse` (the default) and a size keyword: `closest-side`, `closest-corner`, `farthest-side` or `farthest-corner` (the default). Changing the size keyword changes how far the gradient extends. Radial gradients are perfect for spotlights, vignettes and soft glows, and stacking several of them creates [mesh-style gradients](/blog/mesh-gradients-in-css-guide/).
+You can choose `circle` or `ellipse` (the default) and a size keyword: `closest-side`, `closest-corner`, `farthest-side` or `farthest-corner` (the default). Changing the size keyword changes how far the gradient extends. Radial gradients suit spotlights, vignettes and soft glows, and stacking several of them creates [mesh-style gradients](/blog/mesh-gradients-in-css-guide/).
 
 ## Conic gradients
 
@@ -54,7 +54,7 @@ background: conic-gradient(from 0deg, #e8dcc4 0 25%, #8a6d3b 0 60%, #141414 0);
 
 With hard stops, that’s a pie chart in one line. Without hard stops, `conic-gradient(red, yellow, lime, aqua, blue, magenta, red)` draws a color wheel. Conic gradients have been supported in all major browsers since 2020.
 
-## Comparison
+## Linear, radial and conic side by side
 
 | Type | Shape | Key parameters | Typical uses |
 |---|---|---|---|
@@ -107,7 +107,7 @@ Two caveats:
 - **Banding.** Subtle gradients over large areas can show visible steps on 8-bit screens. Adding a faint noise overlay hides this; see the [noise texture generator](/tools/noise-texture-generator/).
 - **Animation.** Gradient values can’t be smoothly animated in most browsers unless you register custom properties with `@property`. A common workaround is to animate `background-position` on an oversized gradient.
 
-## Design tips
+## Gradients that don’t look dated
 
 1. Keep background gradients subtle: two close tones of the same hue usually look more refined than a rainbow.
 2. Analogous colors (neighbours on the color wheel) blend most naturally.
@@ -209,7 +209,7 @@ That last trick is handy because shadows never change an element’s size, unlik
 
 Shadows alone are not enough to show that something is interactive or separate. Users with low vision, and anyone on a low-contrast screen, may not see a faint shadow. Pair shadows with a subtle border or background difference for important boundaries. WCAG’s non-text contrast rule (3:1) applies to the visual information needed to identify a component, which a 10% shadow rarely provides.
 
-## Performance
+## Why animating box-shadow gets janky
 
 Static box shadows are cheap. Problems appear when you animate them: changing `box-shadow` on hover forces the browser to repaint the shadow on every frame. For smooth hover effects on many cards:
 
@@ -236,7 +236,7 @@ Animating `opacity` is handled by the compositor and stays smooth.
 
 If you use [clip-path](/tools/clip-path-generator/) to cut a shape, `box-shadow` gets clipped too; apply `drop-shadow()` to a wrapper element instead.
 
-## Quick recipes
+## Shadow values to copy
 
 - **Subtle card:** `0 1px 3px rgb(0 0 0 / 0.08), 0 4px 12px rgb(0 0 0 / 0.05)`
 - **Floating modal:** `0 24px 48px -12px rgb(0 0 0 / 0.25)`
@@ -331,7 +331,7 @@ We compare both approaches in [rounded corners: CSS versus baked-in images](/blo
 
 Rounded corners don’t affect accessibility directly, but heavily rounded buttons with low-contrast backgrounds can look like tags or labels rather than actions. Make sure interactive elements still look interactive, and check focus outlines: `outline` follows `border-radius` in all current browsers, so focus rings look neat on rounded buttons.
 
-## Quick reference
+## Common shapes and their values
 
 - Circle: equal width and height, `border-radius: 50%`
 - Pill: `border-radius: 999px`
@@ -403,7 +403,7 @@ Ways to keep it readable:
 - **Test the worst case.** Check text against the lightest and darkest colors that could appear behind it using a [contrast checker](/tools/contrast-checker/).
 - **Respect user preferences.** Some systems offer a “reduce transparency” setting. CSS has a `prefers-reduced-transparency` media query, but browser support is still incomplete, so make your default glass readable on its own.
 
-## Performance
+## What backdrop-filter costs the browser
 
 `backdrop-filter` is one of the more expensive CSS effects. For every frame, the browser has to read the pixels behind the element and blur them, and the cost grows with the blur radius and the panel’s size. On modern desktops this is rarely an issue. On low-end phones, several large blurred panels, especially over animated or scrolling content, can cause dropped frames.
 

@@ -208,7 +208,7 @@ A quick extra test: convert the screenshot to grayscale. If you can still unders
 
 **2. Vary lightness, not just hue.** Two colors with different lightness stay distinguishable even when their hue is confused. A dark red and a light green are much safer than a medium red and a medium green.
 
-**3. Choose safer color pairs.** Blue and orange is one of the most robust pairs, distinguishable for all common types of color blindness. Blue and red, or purple and yellow, also work well. Avoid red/green, green/brown, blue/purple and green/grey as your only distinction.
+**3. Choose safer color pairs.** Blue and orange is one of the most reliable pairs, distinguishable for all common types of color blindness. Blue and red, or purple and yellow, also work well. Avoid red/green, green/brown, blue/purple and green/grey as your only distinction.
 
 **4. Label charts directly.** Put labels next to lines and segments instead of relying on a separate legend. Direct labels help everyone, not just color-blind users.
 
@@ -227,7 +227,7 @@ A quick extra test: convert the screenshot to grayscale. If you can still unders
 
 Clear labels and icons also help people using screens in sunlight, printing in black and white, using night modes that shift colors, or simply scanning quickly. Designs that pass a color blindness test are usually clearer for all users.
 
-## A short checklist
+## Questions to ask before a chart or form ships
 
 - Does every colored status also have an icon or text?
 - Can you tell chart series apart in grayscale?

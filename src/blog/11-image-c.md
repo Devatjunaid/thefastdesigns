@@ -313,7 +313,7 @@ A profile grid mosaic spreads one large image across several separate posts. On 
 | Engagement | Swiping keeps people on the post longer | Strong first impression on the profile |
 | Best for | Storytelling, tutorials, panoramas | Launches, rebrands, campaigns |
 
-## Common mistakes
+## Why panoramas end up misaligned
 
 - **Unequal widths.** If the source isn’t an exact multiple of the slide width, tiles won’t line up. Start from an exact canvas size, or let the splitter trim a few pixels evenly.
 - **Text on the cut line.** Letters split across slides are hard to read. Move text fully onto one slide.

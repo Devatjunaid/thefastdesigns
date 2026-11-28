@@ -28,7 +28,7 @@ Our [text shadow generator](/tools/text-shadow-generator/) has presets for each,
 
 ### Why neon needs several layers
 
-A single blurred shadow looks like a smudge. Real neon tubes have a bright core and a glow that fades gradually into the surrounding air. Stacking shadows with blur values that double each time (for example 5, 10, 20 and 40px) reproduces that falloff. A dark background is essential: glow is the difference between a light color and its surroundings, and on white there is nothing to glow against.
+A single blurred shadow looks like a smudge. Real neon tubes have a bright core and a glow that fades gradually into the surrounding air. Stacking shadows with blur values that double each time (for example 5, 10, 20 and 40px) reproduces that falloff. You need a dark background: glow is the difference between a light color and its surroundings, and on white there is nothing to glow against.
 
 ### Why 3D needs many hard shadows
 
@@ -67,7 +67,7 @@ Use the shadow as an extra layer of safety on top of one of these, and check the
 
 **Performance on huge blur values.** Large blurs on lots of text, especially if animated, cost rendering time. Animating `text-shadow` causes repaints on every frame; animate `opacity` on a duplicate layer if you need a pulsing glow.
 
-## Accessibility notes
+## Shadowed text is still real text
 
 Text with shadows remains real text: screen readers read it, users can select and translate it, and search engines index it. That is a big advantage over images of styled text. Just remember that `text-shadow` is invisible to anyone using Windows High Contrast (forced colors) mode, where browsers remove shadows and replace colors, so the text must work without the effect.
 
@@ -171,7 +171,7 @@ A gentler approach keeps fades and color changes but removes movement and scalin
 - In a **transition**, the timing function applies to the whole change from one state to another.
 - In a **keyframe animation**, the timing function applies to *each segment between keyframes*, not the animation as a whole. That surprises many developers: an animation with five keyframes and `ease` will slow down and speed up five times.
 
-## Performance
+## Easing is free; the property you animate isn’t
 
 Easing doesn’t affect performance; the properties you animate do. Animate `transform` and `opacity` wherever possible, because browsers can handle them on the compositor without recalculating layout. Our [CSS transforms guide](/blog/css-transforms-explained/) explains why.
 
@@ -282,7 +282,7 @@ Nested grids used to be independent of their parent, so cards in a row couldn’
 
 They aren’t competitors. A typical page uses Grid for the overall layout and card galleries, and Flexbox inside components. If you want the details of Flexbox alignment, read our [Flexbox guide](/blog/flexbox-alignment-explained/).
 
-## Common mistakes
+## Where Grid layouts usually break
 
 - **Forgetting that only direct children are grid items.** Wrappers in between break the layout (or use `display: contents` with care, or subgrid).
 - **Using `1fr` with long unbreakable content.** Switch to `minmax(0, 1fr)`.

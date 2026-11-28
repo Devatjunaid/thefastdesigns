@@ -76,7 +76,7 @@ All of these are available with live controls in our [CSS pattern generator](/to
 
 CSS is ideal for stripes, dots, grids and checks. For more complex motifs, such as leaves, waves or logos, an SVG tile is the better choice. For organic textures like paper or grain, a small PNG works best; our [noise texture generator](/tools/noise-texture-generator/) creates tileable grain.
 
-## Design tips
+## Keeping a pattern in the background
 
 **Keep contrast low behind content.** A pattern is decoration. If text sits on top, use two colors that are very close in lightness, so the pattern reads as texture rather than noise. Then check the text against the darker of the two colors with a [contrast checker](/tools/contrast-checker/).
 
@@ -107,7 +107,7 @@ Put the colors into custom properties, and the same pattern adapts to light and 
 }
 ```
 
-## Accessibility
+## Patterns behind text
 
 Busy patterns behind text make reading harder for everyone, and particularly for people with dyslexia or low vision. High-contrast stripes can be uncomfortable for people with visual stress or photosensitivity. Keep patterns subtle, avoid placing body text directly on them, and never use a pattern as the only way to convey information unless it is paired with a legend or label (patterns in charts are a good *addition* to color for [color-blind users](/blog/designing-for-color-blindness/)).
 
@@ -285,7 +285,7 @@ So instead of animating `left: 0` to `left: 200px`, animate `transform: translat
 
 `will-change: transform` can hint to the browser to prepare a separate layer in advance, but use it sparingly; too many layers consume memory.
 
-## Practical recipes
+## Hover lifts, zooms and flips
 
 - **Lift on hover:** `transform: translateY(-2px)` with a slightly stronger shadow.
 - **Gentle zoom on image hover:** wrap the image in an `overflow: hidden` container and apply `scale(1.05)` to the image.
@@ -297,7 +297,7 @@ So instead of animating `left: 0` to `left: 200px`, animate `transform: translat
 
 Skew distorts letterforms, so skewed text quickly becomes hard to read. A popular trick for slanted buttons or banners is to skew the container and then un-skew the text inside with the opposite angle, keeping the label upright.
 
-## Accessibility
+## Motion sensitivity and prefers-reduced-motion
 
 Large movements, zooms and spins can cause discomfort for people with vestibular disorders. Wrap non-essential transform animations in a `prefers-reduced-motion` check and keep them small and short. Also remember that rotated or skewed text can be difficult to read for everyone; keep body text unrotated.
 
@@ -383,7 +383,7 @@ Because the text fill is transparent, a `text-shadow` shows *through* the letter
 
 **Selection highlighting** can look odd on gradient text in some browsers; that’s cosmetic, but test it.
 
-## Design tips
+## Picking colors for gradient headlines
 
 - **Analogous colors** (neighbours on the color wheel) give smooth, premium-looking gradients. Complementary colors can produce a muddy middle; see our [gradient guide](/blog/css-gradients-linear-radial-conic-guide/) for why.
 - **Use one gradient headline per page.** Its effect depends on rarity.

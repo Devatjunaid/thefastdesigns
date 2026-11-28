@@ -74,6 +74,23 @@ At the same visual quality, typical sizes for a photo are roughly:
 
 These are rough figures; results vary by image. We compare the formats in detail in [JPG vs PNG vs WebP vs AVIF](/blog/jpg-vs-png-vs-webp-vs-avif/).
 
+## A test with three 12-megapixel photos
+
+To see what the quality slider does in practice, we took three photos at 4032 × 3024, the size a 12-megapixel phone camera produces, and re-encoded each one with Chrome’s built-in encoders, the same ones the compressor above uses: a fjord landscape (photo 1), a dog wrapped in a blanket against a blurred background (photo 2), and a pine forest below granite cliffs (photo 3). The originals were already-compressed JPEGs of 1.63 MB, 1.88 MB and 2.37 MB.
+
+| Setting (full 4032 × 3024) | Photo 1 | Photo 2 | Photo 3 |
+|---|---|---|---|
+| Original JPEG | 1.63 MB | 1.88 MB | 2.37 MB |
+| JPEG quality 90 | 2.10 MB | 2.41 MB | 3.05 MB |
+| JPEG quality 75 | 1.71 MB | 1.95 MB | 2.48 MB |
+| WebP quality 75 | 1.20 MB | 1.54 MB | 1.99 MB |
+| WebP quality 60 | 1.01 MB | 1.22 MB | 1.68 MB |
+| WebP quality 40 | 792 KB | 864 KB | 1.30 MB |
+
+Two things stood out. First, re-saving at JPEG 90 made every file **bigger** than the original, by about 30%. The originals had already thrown detail away, and a high quality setting spends bytes faithfully preserving the compression noise. Quality numbers also aren’t comparable between tools: “90” in one encoder is not “90” in another.
+
+Second, at full resolution even WebP 60 only took about a third off. The large savings came from changing the pixel dimensions, not the quality setting. The same three photos resized to 1600px wide and saved as WebP 75 came out at 239 KB, 173 KB and 384 KB, between 84% and 91% smaller than the originals. That is why the compressor has a maximum width option, and why it is worth using.
+
 ## Avoid generation loss
 
 Each time you open a lossy image, edit it and save it again as lossy, it loses a bit more quality. Keep a lossless or original master, do all edits on that, and export a compressed copy only at the end.
@@ -156,6 +173,10 @@ Exact numbers depend on the image, but for a 1600 × 1067 photo at visually simi
 | WebP (q75) | 170–250 KB |
 | AVIF (q55) | 110–180 KB |
 
+When we ran three real 12-megapixel photos through Chrome’s encoders at 1600px wide, JPEG 80 gave 293–499 KB and WebP 75 gave 173–384 KB, so WebP was 23–41% smaller. The same photos as 1200px PNG were 2.34–2.78 MB, seven to fourteen times the size of the 1600px WebP files despite having fewer pixels. AVIF isn’t in that test because browsers can’t export it from a canvas.
+
+Screenshots behave differently. A 1440 × 900 screenshot of a page from this site was 148 KB as PNG. Saved as JPEG at quality 92 it got slightly bigger (150 KB), and JPEG 80 only reached 110 KB, while adding the ringing around letters that JPEG is known for on sharp edges. WebP at quality 80 was 60 KB, less than half the PNG. One trap: Chrome’s WebP at quality 100 produced 190 KB, larger than the PNG, so “maximum quality” is not a safe default either.
+
 ## Using modern formats with fallbacks
 
 The `<picture>` element lets the browser choose the best format it supports:
@@ -198,7 +219,7 @@ title: How to Crop Photos Well: Composition Rules and Aspect Ratios That Work
 desc: Practical cropping advice: rule of thirds, headroom and lead room, where not to cut people, how aspect ratios like 1:1, 4:5 and 16:9 change a photo, and cropping without losing quality.
 keywords: how to crop photos, crop image, rule of thirds, aspect ratio crop, photo composition, crop for instagram
 ###
-Cropping is the simplest edit you can make to a photo, and often the most powerful. A tighter frame removes distractions, a different aspect ratio changes the mood, and moving the subject off-center can turn a snapshot into a composed image. A few rules from photography and design make cropping decisions much easier.
+Cropping is the simplest edit you can make to a photo, and often the one that changes a picture most. A tighter frame removes distractions, a different aspect ratio changes the mood, and moving the subject off-center can turn a snapshot into a composed image. A few rules from photography and design make cropping decisions much easier.
 
 ## Start with what the photo is about
 

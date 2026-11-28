@@ -52,7 +52,7 @@ for (const x of [...TOOLS, ...ARTICLES]) for (const k of ['slug', 'title', 'desc
 for (const t of TOOLS) { if (t.title.length > 60) console.warn(`! tool title ${t.title.length} chars: ${t.slug}`); if (t.desc.length > 160) console.warn(`! tool desc ${t.desc.length} chars: ${t.slug}`); }
 for (const a of ARTICLES) { if (a.seoTitle.length > 60) console.warn(`! article title ${a.seoTitle.length} chars: ${a.slug}`); if (a.desc.length > 160) console.warn(`! article desc ${a.desc.length} chars: ${a.slug}`); }
 for (const t of TOOLS) if (String(t.js).includes('</script') || String(t.pre || '').includes('</script')) throw new Error('Script tag inside tool JS: ' + t.slug);
-const validPaths = new Set(['/', ...CATS.map(c => catUrl(c.id)), '/about/', '/privacy/', '/terms/', '/contact/', ...TOOLS.map(t => `/tools/${t.slug}/`)]);
+const validPaths = new Set(['/', ...CATS.map(c => catUrl(c.id)), '/about/', '/author/sam-arden/', '/privacy/', '/terms/', '/disclaimer/', '/contact/', ...TOOLS.map(t => `/tools/${t.slug}/`)]);
 for (const a of ARTICLES) { for (const [, u] of a.body.matchAll(/\]\((\/[^)#\s]*)/g)) if (!validPaths.has(u)) console.warn(`! broken link in ${a.slug}: ${u}`); }
 
 // ---------- assets ----------
@@ -103,7 +103,7 @@ const header = () => `<header class="site"><div class="wrap nav"><a class="brand
 const footer = () => `<footer class="site"><div class="wrap"><div class="foot-grid"><div><a class="brand" href="/">${LOGO}<span>TheFast<em>Designs</em></span></a><p>Design tools that run in your browser. Files you open here stay on your device.</p></div>
 <div><h2 class="fh">Popular tools</h2><ul>${['color-palette-generator', 'image-compressor', 'qr-code-generator', 'contrast-checker', 'css-gradient-generator', 'image-resizer', 'favicon-generator'].map(s => toolBy[s]).map(t => `<li><a href="/tools/${t.slug}/">${t.name}</a></li>`).join('')}</ul></div>
 <div><h2 class="fh">Categories</h2><ul>${CATS.map(c => `<li><a href="${catUrl(c.id)}">${c.name}</a></li>`).join('')}</ul></div>
-<div><h2 class="fh">${BRAND}</h2><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms &amp; conditions</a></li><li><a href="/sitemap.xml">Sitemap</a></li></ul></div></div>
+<div><h2 class="fh">${BRAND}</h2><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms &amp; conditions</a></li><li><a href="/disclaimer/">Disclaimer</a></li><li><a href="/sitemap.xml">Sitemap</a></li></ul></div></div>
 <div class="foot-bottom"><span>© ${new Date().getFullYear()} ${BRAND} · All tools are free to use.</span><span><a href="mailto:${EMAIL}">${EMAIL}</a></span></div></div></footer>
 <script src="/assets/app.js?v=${V.js}" defer></script>`;
 
@@ -179,7 +179,7 @@ ${CATS.map(c => `<div class="cat-section" id="${c.id}"><div class="cat-title"><s
 ${footer()}</body></html>`);
 
 // ---------- static pages ----------
-const page = (path, title, desc, body, extra = '') => write(path, `${head({ title, desc, path, schema: [crumbLd([['Home', '/'], [title.split(' –')[0], path]])] })}${header()}<main id="main" class="wrap" style="max-width:820px;padding-top:48px;padding-bottom:64px"><article class="prose">${body}</article></main>${footer()}${extra}</body></html>`);
+const page = (path, title, desc, body, extra = '', more = []) => write(path, `${head({ title, desc, path, schema: [crumbLd([['Home', '/'], [title.split(' –')[0], path]]), ...more] })}${header()}<main id="main" class="wrap" style="max-width:820px;padding-top:48px;padding-bottom:64px"><article class="prose">${body}</article></main>${footer()}${extra}</body></html>`);
 const updated = 'November 28, 2026';
 page('/about/', 'About TheFastDesigns – How the Tools Are Built', 'How TheFastDesigns tools work, how they are tested, what they deliberately leave out, and how to report a mistake in a tool or its notes.',
   `<h1>About TheFastDesigns</h1>${pic('pages', 'about-studio', { eager: true, cls: 'hero-img' })}
@@ -191,7 +191,7 @@ page('/about/', 'About TheFastDesigns – How the Tools Are Built', 'How TheFast
 <h2>What the tools leave out on purpose</h2>
 <ul><li>No AI features. Everything here is deterministic: the same input gives the same output.</li><li>No uploads, so there are no “batch on our servers” or cloud export options.</li><li>No AVIF export, because browsers can’t encode it from a canvas yet.</li><li>No tracking of what you type, paste or open in a tool.</li></ul>
 <h2>The written notes</h2>
-<p>Each tool page has notes underneath that explain the format or standard involved, with sources such as the WCAG 2.1 specification, the CSS specifications and ISO 216 for paper sizes. If you find an error, a number that has changed or a browser-support note that is out of date, email <a href="mailto:${EMAIL}">${EMAIL}</a>. Corrections are made on the page itself.</p>
+<p>Each tool page has notes underneath that explain the format or standard involved, with sources such as the WCAG 2.1 specification, the CSS specifications and ISO 216 for paper sizes. If you find an error, a number that has changed or a browser-support note that is out of date, email <a href="mailto:${EMAIL}">${EMAIL}</a>. Corrections are made on the page itself. The notes are written by <a href="/author/sam-arden/">Sam Arden</a>, who also builds the tools.</p>
 <h2>Contact</h2><p>Bug reports and tool requests go to the same address: <a href="mailto:${EMAIL}">${EMAIL}</a>. There is also a <a href="/contact/">contact form</a> that opens your email app with the details filled in.</p>`);
 page('/contact/', 'Contact TheFastDesigns – Feedback and Tool Requests', 'Contact TheFastDesigns by email for feedback, bug reports, tool suggestions or partnership questions. We read every message.',
   `<span class="eyebrow">Contact</span><h1>Contact us</h1><p>Found a bug, have an idea for a new tool, or want to suggest an improvement to a guide? Email us and we’ll get back to you.</p>
@@ -224,6 +224,29 @@ page('/terms/', 'Terms and Conditions – TheFastDesigns', 'Terms and conditions
 <h2>7. Third-party links</h2><p>Pages may link to other websites for reference. We aren’t responsible for their content or practices.</p>
 <h2>8. Changes</h2><p>We may add, change or remove tools and update these terms. The current version is always published on this page with its “last updated” date.</p>
 <h2>9. Contact</h2><p>Questions about these terms: <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>`);
+const AUTHOR = { name: 'Sam Arden', slug: 'sam-arden' };
+page(`/author/${AUTHOR.slug}/`, `${AUTHOR.name} – Writer of the TheFastDesigns Tool Notes`, `${AUTHOR.name} builds the tools on TheFastDesigns and writes the notes under them: how color formats, image compression, CSS layout and print sizes actually work.`,
+  `<h1>${AUTHOR.name}</h1>
+<p class="lead">I build the tools on this site and write the notes underneath them.</p>
+<p>My work sits in the gap between design and front-end code: the part where a color in a Figma file has to become a CSS value, a photo has to fit under an upload limit, and a layout that looked fine at 1440px has to survive a 360px phone. Most of the tools here started as scripts I wrote for myself because opening a full design app for a thirty-second job felt silly.</p>
+<h2>What I write about</h2>
+<p>The notes under each tool are the explanations I wish I’d had earlier: why mixing blue and yellow on a screen gives grey, how the WCAG contrast formula is calculated, why a 72 DPI setting changes nothing on the web, what a QR code’s error correction actually costs in size. Where I can, I test things rather than repeat them. The image compressor and resizer pages include real file sizes from photos run through the browser encoders the tools use, and the QR page lists the code sizes the generator produced for real links.</p>
+<h2>How I work</h2>
+<ul><li>I check numbers against the primary source: the WCAG and CSS specifications, ISO 216 for paper, the QR code standard’s capacity tables.</li><li>If a browser behaves differently from the spec, I say so and name the browser.</li><li>I don’t add a feature to a tool unless it can run entirely in your browser.</li><li>When I get something wrong, I fix it on the page rather than adding a correction elsewhere.</li></ul>
+<h2>Outside the screen</h2>
+<p>I like printed matter: old railway timetables, seed packets, anything with a tight grid and too little space. It’s where my soft spot for type scales and baseline grids comes from, and why the print calculators on this site exist at all.</p>
+<h2>Get in touch</h2>
+<p>Corrections, questions and tool ideas are welcome at <a href="mailto:${EMAIL}">${EMAIL}</a>. You can also read more <a href="/about/">about the site</a>.</p>`, '', [{ '@context': 'https://schema.org', '@type': 'ProfilePage', url: `${SITE}/author/${AUTHOR.slug}/`, mainEntity: { '@type': 'Person', name: AUTHOR.name, url: `${SITE}/author/${AUTHOR.slug}/`, description: 'Builds the tools on TheFastDesigns and writes the notes under them.', worksFor: { '@type': 'Organization', name: BRAND, url: SITE } } }]);
+page('/disclaimer/', 'Disclaimer – TheFastDesigns', 'The TheFastDesigns disclaimer: how accurate the tools and notes are, what they are not a substitute for, advertising, external links and trademarks.',
+  `<span class="eyebrow">Disclaimer</span><h1>Disclaimer</h1><p class="note">Last updated: ${updated}</p>
+<p>The tools and written notes on ${BRAND} (${SITE.replace('https://', '')}) are provided for general information and everyday design work. Please read this page before relying on them for anything important.</p>
+<h2>Accuracy of results</h2><p>The tools calculate results in your browser using published formulas and the browser’s own encoders. Some results are approximations by nature. CMYK values from the color converter are a mathematical estimate that does not account for paper, ink or a printer’s color profile. File sizes from the image tools vary between browsers, because Chrome, Firefox and Safari ship different encoders. Print sizes assume the DPI you enter. Check anything that will be printed, published or handed to a client before you commit to it.</p>
+<h2>Not professional advice</h2><p>The notes explain standards such as WCAG contrast requirements, but they are not legal advice about accessibility compliance, and they are not a replacement for a professional audit, a print proof from your printer, or advice from a qualified expert where one is needed.</p>
+<h2>Files and data</h2><p>Files you open in the tools are processed on your device and are not uploaded. Edited files download as new copies, but keep your original somewhere safe in case you save over it by mistake.</p>
+<h2>Advertising</h2><p>The site shows ads served by Google AdSense, which helps keep the tools free. Ads are selected by Google, not by us, and showing an ad is not an endorsement of the product or company behind it. See the <a href="/privacy/">privacy policy</a> for how advertising cookies work.</p>
+<h2>External links</h2><p>Notes sometimes link to specifications, browser documentation and other websites. We don’t control those sites and aren’t responsible for their content or availability.</p>
+<h2>Trademarks</h2><p>Product and company names mentioned on the site, such as Instagram, YouTube, Figma, Photoshop, Chrome and Safari, are trademarks of their respective owners. ${BRAND} is not affiliated with or endorsed by any of them.</p>
+<h2>Contact</h2><p>If you spot an error, email <a href="mailto:${EMAIL}">${EMAIL}</a> and it will be corrected.</p>`);
 writeFileSync(`${OUT}/404.html`, `${head({ title: 'Page Not Found – TheFastDesigns', desc: 'The page you are looking for could not be found. Browse our free online design tools instead.', path: '/404' }).replace('index,follow', 'noindex')}${header()}<main id="main" class="wrap" style="text-align:center;padding:90px 20px"><span class="eyebrow">404</span><h1>Page not found</h1><p class="muted">The page you’re looking for doesn’t exist or has moved.</p><p><a class="btn" href="/">Go to all design tools</a></p></main>${footer()}</body></html>`);
 
 // ---------- seo files ----------

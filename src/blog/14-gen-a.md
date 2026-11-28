@@ -59,7 +59,7 @@ Use CSS border-radius blobs for simple shapes that contain content, like a photo
 
 **In illustrations.** Blobs make good “ground” shapes for flat illustrations and icons.
 
-## Design tips
+## Making blobs look deliberate
 
 - **Keep colors soft.** Light tints of your brand colors, or low-saturation tones, let blobs support content rather than dominate. A [tints and shades generator](/tools/tints-and-shades-generator/) helps.
 - **Vary scale.** One large blob and one or two small ones feel more natural than several of the same size.
@@ -77,11 +77,11 @@ Gently morphing blobs add life to hero sections. Two approaches:
 
 Keep animations slow (8–20 seconds per cycle), subtle and decorative, and pause or remove them for users who prefer reduced motion. Constant motion in the corner of the eye is distracting, and for some people, uncomfortable.
 
-## Performance
+## File size and blur filters
 
 A blob SVG is usually a few hundred bytes, and a CSS border-radius blob is one line. Heavy CSS blur filters on very large elements can be expensive to render, especially when animated, so prefer moderate blur sizes and test on a mid-range phone.
 
-## Accessibility
+## Hiding decoration from screen readers
 
 Decorative blobs carry no information. Inline SVG blobs should have `aria-hidden="true"`, or be applied as CSS background images, so screen readers skip them.
 
@@ -174,11 +174,11 @@ The CSS `mask-image` property can apply a wave-shaped mask to the bottom of a se
 
 Wave dividers are decoration. Add `aria-hidden="true"` and `focusable="false"` to inline SVGs so assistive technology ignores them. Don’t put meaningful content inside the wave area, and make sure the color change between sections still gives enough contrast for any text near the edge.
 
-## Performance
+## How small a wave SVG is
 
 An inline wave SVG is typically 200–600 bytes, far lighter than an image. If you use the same wave on many pages, putting it in an external SVG file or a CSS background lets the browser cache it.
 
-## Design tips
+## Waves that don’t look like a template
 
 - Match the wave fill exactly to the adjacent section’s background color; even a tiny mismatch shows as a seam.
 - Use one wave style consistently across the site rather than different waves for every section.
@@ -224,6 +224,16 @@ QR codes use Reed–Solomon error correction, the same family of math used on CD
 
 Higher error correction means more modules for the same content. For clean digital or print use, M is a sensible default.
 
+To see what that costs, we encoded three real payloads with the generator on this page and noted the QR version (size) it chose at each level:
+
+| Content | Bytes | L | M | Q | H |
+|---|---|---|---|---|---|
+| `https://thefastdesigns.online` | 29 | 25×25 | 29×29 | 29×29 | 33×33 |
+| A Wi-Fi login (WPA, short password) | 41 | 29×29 | 29×29 | 33×33 | 37×37 |
+| A long URL with three UTM tags | 119 | 41×41 | 45×45 | 53×53 | 57×57 |
+
+The tracking-tagged URL needs 57 × 57 modules at level H. Printed 2 cm wide on a business card, each module would be about 0.35 mm (less once the quiet zone is included), which older phone cameras struggle with. Shortening the URL helps far more than lowering error correction does: the bare domain at level H is still smaller than the UTM link at level L.
+
 ## Static versus dynamic QR codes
 
 This is the most important decision, and many people don’t realise they’re making it.
@@ -259,7 +269,7 @@ A Wi-Fi QR code contains a specially formatted text string, such as `WIFI:T:WPA;
 
 **Use vector for print.** Export SVG so the code stays perfectly sharp at any size. PNG is fine for screens.
 
-## Testing
+## Test before you print 500 copies
 
 Before printing hundreds of copies:
 

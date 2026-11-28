@@ -320,7 +320,7 @@ border-color: color-mix(in srgb, var(--brand) 70%, black);
 
 Tones, made by mixing with grey, deserve more use. Muted colors feel calm, premium and natural, and they are easier to combine than fully saturated colors. If your palette feels loud, try replacing one or two colors with tones of the same hue. In the [color mixer](/tools/color-mixer/), blend your color with a mid-grey at 20–40% to see the effect. Brands in fashion, interiors and wellness use tones heavily for exactly this reason.
 
-## A simple recipe
+## From one brand color to a full set of states
 
 1. Choose your base color.
 2. Generate tints and shades in 10% steps.

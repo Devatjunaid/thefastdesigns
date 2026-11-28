@@ -467,7 +467,7 @@ You don’t always need a 12-column system in code. For a card gallery, `repeat(
 
 Choose gutters and margins from your spacing scale (16, 24, 32px on an 8pt grid). Then everything, from component padding to column gaps, shares one rhythm. We cover spacing scales in the [8pt grid guide](/blog/8pt-grid-spacing-system/).
 
-## Common mistakes
+## Grid habits that cause trouble
 
 - **Treating the grid as a cage.** Grids guide alignment; not every element must fill whole columns. Breaking the grid deliberately, for a full-bleed image or an overlapping element, creates emphasis.
 - **Different gutters everywhere.** Inconsistent gutters destroy the visual rhythm the grid is supposed to create.
