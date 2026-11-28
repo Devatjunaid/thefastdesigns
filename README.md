@@ -8,10 +8,10 @@
 src/
   assets/      style.css, app.js (shared helpers), icons / OG image
   lib.mjs      HTML control helpers, icons, logo SVG
-  md.mjs       tiny Markdown converter for blog articles
+  md.mjs       tiny Markdown converter for the guides shown on tool pages
   extra.mjs    "tips and best practices" for the original tools
   tools/       tool definitions by category
-  blog/        articles in Markdown, several per file, separated by @@@
+  blog/        tool guides in Markdown (one per tool), several per file, separated by @@@
 build.mjs      static site generator → writes ./public
 public/        generated site (committed, ready to deploy)
 wrangler.jsonc Cloudflare Workers config (static assets + redirect Worker)
@@ -49,9 +49,9 @@ node scripts/make-images.cjs some-slug  # just one
 
 Each scene produces a 1200px WebP (article hero), a 640px WebP (cards and thumbnails, used via `srcset`) and a JPEG for social share previews. The build copies `src/images/` to `public/images/`. The local server is only used to borrow the site's QR encoder for QR illustrations.
 
-## Writing a blog article
+## Writing a tool guide
 
-Add a block to any file in `src/blog/`:
+Each tool page shows its guide below the tool (there is no separate blog; old /blog/ URLs 301 to the tool pages via `src/redirects.js`, which the build generates). Add a block to any file in `src/blog/`:
 
 ```
 @@@

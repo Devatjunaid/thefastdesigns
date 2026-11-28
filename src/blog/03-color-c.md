@@ -74,9 +74,6 @@ Once a random color catches your eye:
 
 If you generate random colors in your own code, avoid this common bug: `Math.floor(Math.random() * 16777215).toString(16)` can return fewer than six hex digits (for example `fa3` when the number is small). Always pad the result: `.padStart(6, '0')`. And note that multiplying by 16,777,215 instead of 16,777,216 means pure white can never be generated.
 
-## Summary
-
-Uniform random RGB values cluster in muddy mid-tones because of the shape of the color cube. Randomize hue freely and constrain saturation and lightness, and you get consistent, attractive sets. Use the golden angle for distinct series, a perceptual color space for equal brightness, and keep randomness for inspiration and prototypes, not for brand or meaning.
 
 @@@
 slug: css-color-names-history-and-color-matching
@@ -153,9 +150,6 @@ Later formulas (CIE94, CIEDE2000) refine the calculation further, especially for
 
 If you want to explore beyond named colors, convert values between formats with the [color converter](/tools/color-converter/), or read our explanation of [HEX, RGB, HSL and CMYK](/blog/hex-rgb-hsl-cmyk-color-codes-explained/).
 
-## Summary
-
-CSS named colors are a historical patchwork of the VGA palette, the X11 color list and one memorial color. They are useful for prototypes and as a shared vocabulary, but quirky enough that you shouldn’t rely on them for real palettes. To name any color, match it in Lab space using Delta E, which reflects how different two colors actually look.
 
 @@@
 slug: building-color-scales-for-design-systems
@@ -254,9 +248,6 @@ Scales usually live in three places:
 
 Keep one source of truth, ideally a JSON or token file, and generate the others from it.
 
-## Summary
-
-A 50–950 scale turns one color into a reusable system. Keep step numbers consistent across hues, correct for the fact that hues differ in perceived lightness, ease saturation at the extremes, and document which steps pass contrast. If you are starting from scratch, pick your hues with [color theory](/blog/how-to-build-a-color-palette-with-color-theory/) first, then build a scale for each.
 
 @@@
 slug: mesh-gradients-in-css-guide
@@ -339,7 +330,3 @@ Fixes:
 | True curved mesh control | No | Yes, if made in a vector tool |
 
 Use CSS for websites and apps, and export images for everything that can’t render CSS: presentations, social posts, email headers and desktop wallpapers.
-
-## Summary
-
-CSS has no mesh gradient function, but stacking radial gradients that fade to transparent over a base color produces the same soft, multi-directional look for a fraction of an image’s weight. Choose related colors, keep text areas calm, add a little noise if banding shows up, and export to PNG only where CSS can’t go. For the fundamentals of linear, radial and conic gradients, read our [CSS gradients guide](/blog/css-gradients-linear-radial-conic-guide/).

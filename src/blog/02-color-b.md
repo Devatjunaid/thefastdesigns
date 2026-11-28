@@ -74,7 +74,6 @@ If you are trying to describe the color in words, for example in a design brief,
 
 Screenshots of client work, unreleased products or internal dashboards shouldn’t be uploaded to random websites. Browser-based tools that use the canvas process the image locally; you can confirm this by disconnecting from the internet after the page loads, and the tool will still work.
 
-Picking colors from images is one of those tasks that seems trivial until the numbers don’t match. Start with the best source file, sample flat areas, and treat compressed images as approximate. Then document the final value so nobody has to pick it again.
 
 @@@
 slug: extract-color-palette-from-photos
@@ -151,9 +150,6 @@ Before committing, test the palette the same way you would any other:
 
 Colors themselves cannot be copyrighted, so a palette extracted from any image is free to use. The image itself is another matter: use your own photos, licensed stock or public-domain artwork if you plan to display the source image alongside the palette, for example in a brand presentation.
 
-## Summary
-
-Automatic extraction finds the colors that cover the most area. Crop to what matters, extract more colors than you need, then assign roles and adjust them for contrast. A photo gives you the mood; your design decisions turn it into a palette that works on every screen.
 
 @@@
 slug: designing-for-color-blindness
@@ -239,7 +235,6 @@ Clear labels and icons also help people using screens in sunlight, printing in b
 - Do error states change more than just a border color?
 - Did you check the palette with a simulator and a [contrast checker](/tools/contrast-checker/)?
 
-Color is a powerful tool for meaning, but it should reinforce information, not carry it alone. If you are building a new palette, our guide on [color palettes and color theory](/blog/how-to-build-a-color-palette-with-color-theory/) shows how to keep this in mind from the start.
 
 @@@
 slug: digital-color-mixing-rgb-vs-paint
@@ -321,7 +316,3 @@ For design systems you hand to other teams, fixed tokens (exact HEX values) are 
 ## Checking contrast after mixing
 
 Mixed colors change lightness, so recheck text contrast. A hover state that darkens a button increases contrast with white text, which is fine. A disabled state that fades toward the background will lower contrast; that is allowed for disabled controls under WCAG, but don’t use the same faded color for active text. Our [contrast checker](/tools/contrast-checker/) makes this a ten-second job.
-
-## Summary
-
-On screen, mixing means averaging, not combining pigments. That’s why complementary colors blend to grey, and why gradients between distant hues can look dull. Use interpolation for what it is great at: predictable hover states, tints, gradients and scales. When you need vivid midpoints, add a stop or interpolate in OKLCH. If you want to understand how screen colors are stored in the first place, read our guide to [HEX, RGB, HSL and CMYK](/blog/hex-rgb-hsl-cmyk-color-codes-explained/).

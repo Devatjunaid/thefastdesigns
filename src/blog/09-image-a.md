@@ -90,9 +90,6 @@ Photos from phones and cameras carry EXIF metadata: camera model, date, settings
 4. Compress at around 75–80 for photos and compare against the original at 100% zoom.
 5. Check the result loads quickly on a real phone connection.
 
-## Summary
-
-Lossless compression keeps every pixel and suits graphics and text; lossy compression discards what you’re unlikely to see and suits photos. Quality 75–85 is the sweet spot for most web photos, but resizing first and choosing a modern format often save more than the slider ever will.
 
 @@@
 slug: jpg-vs-png-vs-webp-vs-avif
@@ -193,9 +190,6 @@ Our [image converter](/tools/image-converter/) converts between PNG, JPG and Web
 | A product cut-out with transparency | WebP | PNG |
 | A short animation | MP4/WebM video, or animated WebP | GIF only if required |
 
-## Summary
-
-JPEG and PNG remain the most compatible formats, WebP is the practical default for websites, AVIF squeezes photos the most, SVG is for anything vector, and GIF is for legacy animation. Choose based on the content type and where the image will be used, and always [compress](/blog/image-compression-lossy-vs-lossless/) and resize as well.
 
 @@@
 slug: cropping-photos-composition-aspect-ratios
@@ -279,9 +273,6 @@ On websites, you can crop images visually with CSS: `object-fit: cover` fills a 
 6. Leave headroom and lead room; avoid cutting at joints.
 7. Check the resulting resolution is enough.
 
-## Summary
-
-Good crops start with knowing the subject, then removing distractions, choosing an aspect ratio that suits both the story and the platform, and placing the subject with intention. Crop the original file at full resolution, resize afterwards, and keep the uncropped version in case you need a different shape later.
 
 @@@
 slug: photo-adjustments-brightness-contrast-saturation
@@ -356,7 +347,3 @@ A preset is just a saved combination of adjustments. Applying the same preset to
 ## Black-and-white conversion tips
 
 Not every photo works in black and white. Images with strong light and shadow, interesting textures or clear shapes do best. After converting, add some contrast; grayscale conversion alone often looks flat. If your editor allows it, adjusting how bright each original color becomes (for example darkening blue skies) gives far more control than a basic grayscale filter.
-
-## Summary
-
-Brightness multiplies pixel values, contrast stretches them around the middle, saturation scales color intensity and hue rotation shifts colors around the wheel. Apply small, deliberate adjustments in a sensible order, keep the original, and use CSS filters when you want effects on a website without editing files.

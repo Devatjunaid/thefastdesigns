@@ -102,9 +102,6 @@ When a component can appear in a narrow sidebar or a wide main column, sizing it
 - **Different viewport ranges for different elements**, causing headings and body text to scale out of proportion.
 - **Forgetting line height.** Large fluid headings need tighter line heights; use unitless values so they scale with the font. Our [line height guide](/blog/line-height-and-line-length-readability/) covers this.
 
-## Summary
-
-clamp() gives you smooth, responsive type in one line: a rem minimum, a rem-plus-vw preferred value and a rem maximum. Keep the range modest, use consistent viewport bounds, test at 200% zoom, and apply the same idea to spacing. The math is simple linear interpolation, and a generator saves you from doing it by hand.
 
 @@@
 slug: button-design-css-best-practices
@@ -194,9 +191,6 @@ Icons speed up recognition when paired with text. Icon-only buttons need an acce
 
 When an action takes time, change the button to show progress: disable repeat clicks, swap the label to “Saving…” or add a small spinner, and keep the button’s width fixed so the layout doesn’t jump. See our article on [loading spinners versus skeleton screens](/blog/loading-spinners-vs-skeleton-screens/) for when to use which indicator.
 
-## Summary
-
-A good button is big enough to hit, high enough in contrast to see, clear about what it does and honest about its state. Build all five states, make one primary action per screen, write verb-first labels and use the right HTML element. Design the styles in the [button generator](/tools/css-button-generator/), then save them as reusable components so every button in your product behaves the same way.
 
 @@@
 slug: loading-spinners-vs-skeleton-screens
@@ -283,9 +277,6 @@ A few details separate a polished spinner from a distracting one:
 - Use a moderate speed, around 0.8–1.2 seconds per rotation. Fast spinners feel anxious.
 - Center it in the area that is loading, not in the middle of the whole screen.
 
-## Summary
-
-Show nothing for very short waits, a spinner or inline state for short unpredictable ones, a skeleton when loading content into a known layout, and a progress bar for long measurable tasks. Make every loading state announce itself to assistive technology and respect reduced motion. A tiny CSS loader from the [loader generator](/tools/css-loader-generator/) covers the spinner case without any images or libraries.
 
 @@@
 slug: css-clip-path-shapes-guide
@@ -373,7 +364,3 @@ If you need a soft fade, such as an image that fades out at the bottom, use `mas
 - **Forgetting about content at the edges.** Clipping a card into a shape can cut off text near corners. Add padding or keep text in the middle.
 - **Using path() for responsive shapes.** `path()` uses pixel coordinates, so it doesn’t scale. Use polygon with percentages or an SVG `clipPath` with `clipPathUnits="objectBoundingBox"`.
 - **Shadows disappearing.** Move the shadow to a wrapper with `filter: drop-shadow()`, as covered in our [box shadow guide](/blog/css-box-shadow-guide-realistic-shadows/).
-
-## Summary
-
-clip-path turns any element into a custom shape with a single line, scales with the element when you use percentages, and animates when shapes have matching points. Remember that shadows and focus rings get clipped too, use masks for soft edges, and design shapes visually in the [clip-path generator](/tools/clip-path-generator/) rather than counting coordinates by hand.

@@ -111,9 +111,6 @@ Put the colors into custom properties, and the same pattern adapts to light and 
 
 Busy patterns behind text make reading harder for everyone, and particularly for people with dyslexia or low vision. High-contrast stripes can be uncomfortable for people with visual stress or photosensitivity. Keep patterns subtle, avoid placing body text directly on them, and never use a pattern as the only way to convey information unless it is paired with a legend or label (patterns in charts are a good *addition* to color for [color-blind users](/blog/designing-for-color-blindness/)).
 
-## Summary
-
-Hard color stops turn gradients into patterns. With `repeating-linear-gradient`, `radial-gradient`, `conic-gradient` and `background-size`, you can draw stripes, dots, grids, checks and hatching with no image files at all. Keep contrast low, sizes whole, and use SVG or PNG tiles only for motifs CSS can’t draw. To understand the gradient functions themselves, see our [CSS gradients guide](/blog/css-gradients-linear-radial-conic-guide/).
 
 @@@
 slug: neumorphism-soft-ui-pros-and-cons
@@ -205,9 +202,6 @@ Neumorphism doesn’t have to be off-limits. It works when you treat the soft sh
 
 Pure neumorphism peaked as a Dribbble trend and rarely shipped in its extreme form in real products, mainly for the reasons above. But its ideas live on: soft, low-contrast surfaces combined with clear, colorful interactive elements appear in many modern smart-home, automotive and wellness interfaces. The lesson is that tactile depth is pleasant, as long as it is not the only thing carrying meaning.
 
-## Summary
-
-Neumorphism builds depth from paired light and dark shadows on a same-colored surface. It looks soft and modern but fails contrast and affordance by default. Use it as decoration, add real contrast cues and color-based states for anything interactive, and test on ordinary screens. Then you get the tactile charm without leaving users guessing.
 
 @@@
 slug: css-transforms-explained
@@ -307,9 +301,6 @@ Skew distorts letterforms, so skewed text quickly becomes hard to read. A popula
 
 Large movements, zooms and spins can cause discomfort for people with vestibular disorders. Wrap non-essential transform animations in a `prefers-reduced-motion` check and keep them small and short. Also remember that rotated or skewed text can be difficult to read for everyone; keep body text unrotated.
 
-## Summary
-
-Transforms move, rotate, scale and skew without touching layout, which makes them ideal for interaction and animation. Remember that order changes the result, transform-origin sets the pivot, and perspective is needed for 3D. Animate transform and opacity rather than layout properties, and experiment visually in the [transform generator](/tools/css-transform-generator/) to build intuition.
 
 @@@
 slug: gradient-text-css-background-clip
@@ -423,7 +414,3 @@ Now dark mode, seasonal campaigns or per-product accent colors only need two new
 | Body text and captions | No | Too small for the gradient to read, and harder to read |
 
 A useful test: if you removed the gradient and used the darkest stop as a solid color, would the page lose anything important? If the answer is no for most headings, keep the gradient for just the one that matters most.
-
-## Summary
-
-Gradient text paints a gradient background, clips it to the glyphs and makes the text fill transparent. Include the `-webkit-` prefixes, keep a solid color fallback, use `drop-shadow()` instead of `text-shadow`, and check the least contrasting part of the gradient. Used on one bold headline, it adds personality while staying real, accessible text.

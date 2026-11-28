@@ -80,7 +80,6 @@ Some screen colors, especially bright greens, oranges and electric blues, simply
 
 To convert a HEX value to RGB by hand, split it into pairs and convert each from base 16: the first digit times 16 plus the second digit (with A=10 up to F=15). `C8` is 12 × 16 + 8 = 200. For anything beyond that, a converter saves time and avoids typos.
 
-Color formats are just different languages for the same idea. Pick the one that matches the medium you are designing for, keep a single source of truth in your brand guide, and convert carefully when you move between screen and print.
 
 @@@
 slug: how-to-build-a-color-palette-with-color-theory
@@ -157,7 +156,6 @@ You can also extract a palette from a photograph that captures the mood you want
 
 Say your base color is a warm brown, `#8A6D3B`. A split-complementary scheme adds a muted blue and a blue-violet. Assign roles: an off-white background tinted toward the brown, a near-black text color, the brown as primary, the blue as accent for links and highlights, plus standard semantic colors. Apply the 60-30-10 rule: off-white background (60%), light beige surfaces and borders (30%), brown and blue together for interactive elements (10%). Check contrast, adjust the brown slightly darker if it fails as text, and you have a palette that is both theoretically sound and practical.
 
-Color theory will not choose your brand for you, but it removes the guesswork from making colors work together. Start with one color you believe in, let a harmony suggest its partners, and give every color a clear job.
 
 @@@
 slug: wcag-color-contrast-guide
@@ -238,7 +236,6 @@ A newer method called APCA (Advanced Perceptual Contrast Algorithm) has been dev
 4. Check UI borders and focus rings for 3:1.
 5. Re-check whenever the palette changes.
 
-Contrast is one of the easiest accessibility wins available. A few minutes with a checker can make your design readable for millions more people, and it usually makes the design look sharper for everyone else too.
 
 @@@
 slug: tints-shades-and-tones-explained
@@ -330,5 +327,3 @@ Tones, made by mixing with grey, deserve more use. Muted colors feel calm, premi
 3. Pick a very light tint (around 90%) for backgrounds, a light tint (around 70%) for borders, the base color for primary elements, and a 30–50% shade for hover states and text.
 4. Check contrast for every text pair.
 5. Save them as named tokens.
-
-Tints, shades and tones are the difference between a palette that looks good in a swatch and one that works across hundreds of interface states. Generate them systematically once, and every new component becomes easier to design.

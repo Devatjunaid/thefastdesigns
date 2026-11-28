@@ -85,9 +85,6 @@ A blob SVG is usually a few hundred bytes, and a CSS border-radius blob is one l
 
 Decorative blobs carry no information. Inline SVG blobs should have `aria-hidden="true"`, or be applied as CSS background images, so screen readers skip them.
 
-## Summary
-
-Blob shapes are points around a circle, nudged randomly and connected with smooth Bézier curves. They make layouts feel softer and more human. Use SVG for distinctive shapes and CSS border-radius for simple masks, keep colors soft and placement deliberate, animate slowly if at all, and limit yourself to a few per page so they stay a highlight rather than a cliché.
 
 @@@
 slug: svg-wave-section-dividers
@@ -188,9 +185,6 @@ An inline wave SVG is typically 200–600 bytes, far lighter than an image. If y
 - Combine waves with generous padding so content doesn’t sit right on the curve.
 - Pair with [organic blob shapes](/blog/organic-blob-shapes-in-web-design/) sparingly; both together can feel overly bubbly.
 
-## Summary
-
-A wave divider is an SVG path with a curvy top edge and a flat bottom, stretched across the section with `preserveAspectRatio="none"` and filled with the neighbouring section’s color. Display it as a block, control its height responsively, layer a few semi-transparent waves for depth, and mark it as decorative. It’s one of the cheapest ways to make a page feel less boxy.
 
 @@@
 slug: qr-codes-explained-static-vs-dynamic
@@ -274,9 +268,6 @@ Before printing hundreds of copies:
 3. Check that the destination loads well on mobile.
 4. Make sure the URL is something you control long-term.
 
-## Summary
-
-QR codes store data in a grid of modules protected by Reed–Solomon error correction. Static codes contain your data directly and never expire; dynamic codes redirect through a service that you depend on. For print, use a static code pointing to a URL on your own domain, keep high contrast and a quiet zone, size it for the scanning distance, export SVG and test on real phones.
 
 @@@
 slug: grain-noise-textures-and-gradient-banding
@@ -384,7 +375,3 @@ Noise is, by definition, random, which makes it hard to compress. A 256 × 256 P
 ## Noise in images versus noise in CSS
 
 If you add grain directly to a photo or gradient image and then compress it, the file size grows significantly. Adding noise as a separate CSS layer keeps the main image small and smooth while still showing grain on screen. For exported assets like social images and wallpapers, bake the grain in and export PNG, or a high-quality JPEG with minimal compression.
-
-## Summary
-
-Banding happens because 8-bit color has only 256 levels per channel, and subtle gradients run out of steps. A faint layer of noise dithers the transitions so they look smooth, and adds a tactile, analogue texture. Use a small tileable PNG at low opacity, blend it over gradients with CSS, keep it away from body text, and reuse one tile across the site. It pairs especially well with [mesh gradients](/blog/mesh-gradients-in-css-guide/).

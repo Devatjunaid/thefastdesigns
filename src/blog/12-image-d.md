@@ -80,9 +80,6 @@ Watch the dimensions. Five 4000-pixel photos side by side make a 20,000-pixel-wi
 
 When a combined image is used on a website, describe what is being compared in the alt text, not just “before and after”. For example: “Kitchen before renovation with dark wood cabinets, and after with white cabinets and open shelving.” If the comparison is important, consider showing the images separately in HTML with captions, which also adapts better to mobile layouts.
 
-## Summary
-
-Combining images works best when sizes are matched, spacing is deliberate and the purpose is clear. Scale to a common height or width (down, not up), use small consistent gaps, label comparisons honestly, and export PNG for screenshots and JPEG or WebP for photos. Keep the final dimensions sensible for where the image will be viewed.
 
 @@@
 slug: how-to-safely-redact-screenshots
@@ -162,9 +159,6 @@ Redacting video is harder than redacting a single screenshot, because sensitive 
 
 Not every use of pixelation is about privacy. Pixelating a whole image with medium-sized blocks creates a retro 8-bit look, popular for game-related graphics and playful branding. For an artistic result, use larger blocks and consider reducing the number of colors.
 
-## Summary
-
-Solid boxes are the only redaction method that can’t be reversed, so use them for anything truly sensitive. Strong pixelation and blur work for faces and general content, while light versions can sometimes be decoded. Make sure redaction is burned into a fresh, flat image, remove metadata from photos, crop out what you don’t need, and change any secret that was ever exposed.
 
 @@@
 slug: rounded-corners-images-css-vs-baked
@@ -265,9 +259,6 @@ Word processors and slide tools are similar. They can apply rounded picture styl
 | Social media posts | Usually leave square; platforms apply their own framing |
 | App store screenshots | Follow the store’s guidelines; most expect full rectangles |
 
-## Summary
-
-On your own website, round image corners with CSS: it’s flexible, consistent and doesn’t change the files. For emails, documents, slides and platforms that don’t run your CSS, bake the corners into a PNG or WebP with transparent corners, or into a JPEG with a matching background color. Choose the radius relative to the size at which the image will be displayed.
 
 @@@
 slug: duotone-effect-guide
@@ -354,7 +345,3 @@ Duotone changes how images look but not what they mean, so alt text should still
 6. **Export at the target size** for each channel, using JPEG for photos and PNG if crisp text is baked into the image.
 
 Keeping these decisions fixed is what turns a filter into a recognisable visual system: people start to identify your posts before they read the name.
-
-## Summary
-
-Duotone maps each pixel’s brightness onto a gradient between a shadow color and a highlight color. Choose two colors with a big difference in lightness, use photos with strong light and simple backgrounds, and apply the same pair across a campaign for instant brand consistency. Keep full color for anything where accurate color matters to the viewer.

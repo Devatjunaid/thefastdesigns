@@ -119,9 +119,6 @@ Also check that pointers stay visible in Windows High Contrast (forced colors) m
 
 Pointers that are too large look clumsy and draw attention away from the content they point to.
 
-## Summary
-
-The border triangle works because borders meet diagonally: shrink the box to zero, hide three borders, and a triangle is left. It is still a solid choice for tiny pointers with universal support. Use clip-path when you need gradients or more readable code, rotated squares when you need borders and shadows, and SVG for icons. Pick a direction and size in the [triangle generator](/tools/css-triangle-generator/) and drop the code into a pseudo-element.
 
 @@@
 slug: styling-scrollbars-with-css
@@ -223,9 +220,6 @@ Use this carefully. A visible scrollbar tells users that more content exists and
 
 Style scrollbars inside components (sidebars, chat panels, code blocks, modals) rather than the whole page if you want the effect to stay subtle. Many users are used to their system’s page scrollbar.
 
-## Summary
-
-There are two scrollbar styling systems: the simple standard `scrollbar-color` and `scrollbar-width`, and the detailed but non-standard `::-webkit-scrollbar` pseudo-elements. Since Chrome 121, setting the standard properties disables the WebKit ones in Chromium, so wrap the standard properties in `@supports not selector(::-webkit-scrollbar)`. Keep scrollbars visible and grabbable, and generate tested code with the [scrollbar generator](/tools/scrollbar-generator/).
 
 @@@
 slug: css-minification-explained
@@ -316,9 +310,6 @@ Advanced tools also merge duplicate rules, shorten colors and remove overridden 
 5. Avoid `@import` chains inside CSS, which load files sequentially.
 6. Consider inlining critical CSS on large, image-heavy pages.
 
-## Summary
-
-Minification strips comments, whitespace and redundant characters, saving around 15–30% of raw size, but compression does most of the heavy lifting over the network, and removing unused CSS usually saves the most of all. Minify as part of a sensible pipeline, keep your readable source, and use a beautifier when you need to read someone else’s compressed code. For related wins, see our guide to [SVG optimization](/blog/svg-optimization-guide/), which follows the same principles for vector graphics.
 
 @@@
 slug: how-to-resize-images-for-the-web
@@ -415,7 +406,3 @@ For social platforms, each network has its own sizes; see our [social media imag
 ## How resizing helps SEO
 
 Google’s Core Web Vitals include Largest Contentful Paint (LCP), which is often an image. Smaller files load faster, improving LCP and the overall experience. Lighthouse and PageSpeed Insights flag “Properly size images” when you serve images much larger than their display size.
-
-## Summary
-
-Find the display size, multiply by two for high-density screens, and resize to that before you compress. Provide a few widths with `srcset` and `sizes` so every device gets an appropriate file, and always set width and height. Our [image resizer](/tools/image-resizer/) does the resizing in your browser with high-quality smoothing, without uploading your photos anywhere.

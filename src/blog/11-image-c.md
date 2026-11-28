@@ -89,9 +89,6 @@ Dominant color is a nice balance: extract it once with an [image palette extract
 - Mockup placeholders match final dimensions and are labelled.
 - Search the codebase for placeholder URLs before launch.
 
-## Summary
-
-Placeholders keep design work moving and keep live pages stable. In mockups, use correctly sized, clearly labelled, neutral images. In production, reserve space with width and height or `aspect-ratio`, fill it with a color or blurred preview while loading, and lazy-load only what’s below the fold. Your users stop mis-tapping, and your CLS score stays in the green.
 
 @@@
 slug: watermarking-photos-guide
@@ -173,9 +170,6 @@ Large, intrusive watermarks can make images look less professional and reduce sh
 - **Images likely to be reposted widely:** subtle mark near the subject.
 - **Client proofs and previews of paid work:** tiled or large center mark.
 
-## Summary
-
-A watermark is attribution and a deterrent, not protection against a determined copier. Use small corner marks for portfolio work, larger or tiled marks for proofs, keep opacity around 30–60%, put your website in the text, and always keep a clean original. Combine it with metadata and, where it matters, copyright registration.
 
 @@@
 slug: social-media-image-sizes-guide
@@ -265,9 +259,6 @@ Instagram carousels allow up to 20 images or videos per post (raised from 10 in 
 4. Preview on a real phone before posting.
 5. Save templates for each format you use regularly.
 
-## Summary
-
-Use 1080-pixel-wide images for Instagram (1:1, 4:5 or 9:16), 1200 × 630 for link previews, 16:9 for YouTube and X, and the banner sizes each platform specifies, keeping text in safe zones. Upload at the recommended size rather than larger, so you control the quality instead of the platform’s resizer.
 
 @@@
 slug: instagram-carousel-panorama-grid-guide
@@ -341,7 +332,3 @@ A profile grid mosaic spreads one large image across several separate posts. On 
 ## Splitting for other uses
 
 The same technique is useful outside Instagram: splitting large posters for printing on several A4 sheets, cutting sprite sheets for games, or dividing a long screenshot into pages. Our [paper size chart](/tools/paper-size-chart/) helps when you’re tiling a poster across standard sheets.
-
-## Summary
-
-Seamless carousels come from one wide canvas cut into equal slides, usually 1080 pixels wide each, with elements crossing the cuts and text kept clear of them. Grid mosaics are posted in reverse order and need planning around the 3:4 profile thumbnails. Design the full strip, split it precisely, and post in order. For all the other platform dimensions, see our [social media image sizes guide](/blog/social-media-image-sizes-guide/).

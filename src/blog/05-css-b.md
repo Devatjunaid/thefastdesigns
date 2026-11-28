@@ -77,9 +77,6 @@ Text with shadows remains real text: screen readers read it, users can select an
 - **Glow buttons** combine a `box-shadow` glow on the button with a smaller `text-shadow` on the label.
 - **Pressed or engraved text** uses a 1px light shadow below dark text (or a dark shadow above light text) to suggest letters cut into the surface.
 
-## Summary
-
-`text-shadow` is a small property with a big range: one subtle shadow can rescue a headline over a photo, a stack of glows makes neon, and a stack of hard offsets makes retro 3D. Keep shadows off body text, don’t rely on them for contrast, and save the dramatic effects for the one place they matter most.
 
 @@@
 slug: css-easing-cubic-bezier-explained
@@ -178,9 +175,6 @@ A gentler approach keeps fades and color changes but removes movement and scalin
 
 Easing doesn’t affect performance; the properties you animate do. Animate `transform` and `opacity` wherever possible, because browsers can handle them on the compositor without recalculating layout. Our [CSS transforms guide](/blog/css-transforms-explained/) explains why.
 
-## Summary
-
-Easing gives motion weight. Use ease-out for things that appear, ease-in for things that leave, ease-in-out for things that move across the screen, and keep durations short. Experiment visually with a [cubic bezier generator](/tools/cubic-bezier-generator/), save a few curves as design tokens, and always honour reduced motion.
 
 @@@
 slug: css-grid-layout-guide
@@ -299,9 +293,6 @@ They aren’t competitors. A typical page uses Grid for the overall layout and c
 
 Chrome, Firefox and Edge include Grid inspectors that overlay line numbers, track sizes and area names on the page. Firefox’s was the first and is still excellent. When a grid behaves unexpectedly, turn the overlay on before changing any code.
 
-## Summary
-
-Grid gives CSS a true two-dimensional layout system. Learn `fr`, `minmax()`, `repeat(auto-fit, …)`, `gap` and named areas, and you can build most layouts in a handful of lines. Try different column and gap settings in the [CSS grid generator](/tools/css-grid-generator/) and copy the code once the preview looks right.
 
 @@@
 slug: flexbox-alignment-explained
@@ -403,7 +394,3 @@ Auto margins absorb free space in Flexbox. In a navigation bar, giving the last 
 ## Flexbox versus Grid
 
 Flexbox works along one axis and lets items’ content drive their size. Grid works in two dimensions and lets the container define the tracks. Use Flexbox for components (navbars, toolbars, media objects, button rows) and Grid for page layouts and galleries. We compare them in detail in our [CSS Grid guide](/blog/css-grid-layout-guide/).
-
-## Summary
-
-Every Flexbox alignment question becomes simple when you ask: which axis is this? `justify-content` works along the main axis, `align-items` across it, and `flex-direction` decides which is which. Add `gap` for spacing, `flex: 1` for equal sizing and `min-width: 0` for overflow, and Flexbox stops being a guessing game. Experiment with every property in the [flexbox generator](/tools/flexbox-generator/) to build intuition fast.

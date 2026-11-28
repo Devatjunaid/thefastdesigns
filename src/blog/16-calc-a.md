@@ -88,9 +88,6 @@ PPI only matters when you print, where it determines physical size: 3000 pixels 
 | Typical values | 90–550 (screens), 150–300 (images for print) | 300–4800 (printers) |
 | Affects web display? | Screen PPI affects sharpness; file metadata does not | No |
 
-## Summary
-
-PPI is pixel density, for screens and images; DPI is ink dot density, for printers. Screen PPI is the diagonal resolution divided by the diagonal size, and whether it looks sharp depends on viewing distance. On the web, the DPI stored in an image file is irrelevant: pixel dimensions and the device pixel ratio are what count. Export raster images at 2x, use SVG for icons, and test light fonts on standard-density screens.
 
 @@@
 slug: print-resolution-dpi-guide
@@ -186,9 +183,6 @@ Screens use RGB light; printers use CMYK inks, which can’t reproduce some vivi
 6. Fonts embedded or outlined in the PDF.
 7. Export as a print PDF (often PDF/X) with crop marks if requested.
 
-## Summary
-
-Print resolution is pixels divided by inches. Use 300 PPI for anything viewed up close, 150 PPI for posters and less for large banners viewed from far away. Changing the DPI field doesn’t add detail, so start with enough pixels or use vectors, check effective resolution after scaling, and always add bleed and respect the safe zone.
 
 @@@
 slug: golden-ratio-in-design-myth-and-practice
@@ -275,9 +269,6 @@ Compare the alternatives on the same page:
 
 None is objectively correct. The golden split simply sits between 2:1 and 3:2, which is why it often feels balanced.
 
-## Summary
-
-The golden ratio, about 1.618, is a real and elegant proportion with genuine uses in layout, type scales and logo construction. Many famous claims about it are myths built on selective measurement. Treat it as one good tool among several, use it where it helps balance a design, and round to practical values.
 
 @@@
 slug: points-picas-pixels-design-units
@@ -386,9 +377,6 @@ Different tools default to different units, which is where many handoff mistakes
 
 When handing off, state both the unit and the resolution assumption, for example “all values in CSS px at 1x” or “artwork at 300 PPI, sizes in mm”. That one sentence prevents most conversion errors.
 
-## Summary
-
-The modern point is 1/72 inch, a pica is 12 points, and CSS defines 96 pixels per inch, so 12pt equals 16px. Millimetre and inch conversions to pixels depend on the target DPI outside of CSS. Use physical units for print, px or rem for screens, and convert with the right resolution in mind rather than assuming one fixed number of pixels per millimetre.
 
 @@@
 slug: layout-grids-12-column-guide
@@ -489,7 +477,3 @@ Choose gutters and margins from your spacing scale (16, 24, 32px on an 8pt grid)
 ## Grids in print
 
 Print grids often add **rows** (modular grids) and a **baseline grid** to which all text aligns, so lines in neighbouring columns sit on the same baselines. Magazines and newspapers rely on these. On the web, baseline grids are harder to enforce exactly, but setting line heights and spacing to multiples of 4px gets close.
-
-## Summary
-
-A column grid is a container, margins, equal columns and fixed gutters. Twelve columns dominate because 12 divides into halves, thirds, quarters and sixths. Calculate column width from the container, margins and gutters, use 4, 8 and 12 columns across breakpoints, pick gutters from your spacing scale, and implement it with CSS Grid’s `fr` units.

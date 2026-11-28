@@ -89,9 +89,6 @@ Write down a short rule set:
 
 Then check existing copy with a converter and fix inconsistencies in one pass. For button wording itself, see our [button design guide](/blog/button-design-css-best-practices/).
 
-## Summary
-
-Title case capitalizes the main words, but AP, Chicago and APA disagree on which ones. Sentence case is simpler, friendlier and easier to keep consistent, which is why most modern design systems prefer it for UI text. Use all caps sparingly and through CSS, use kebab-case for URLs and file names, and write down your rules so everyone capitalizes the same way.
 
 @@@
 slug: 8pt-grid-spacing-system
@@ -205,9 +202,6 @@ If a product grew without a system, you can introduce one gradually:
 
 The goal isn’t perfection on day one; it’s a shared vocabulary that every new screen uses.
 
-## Summary
-
-An 8pt grid limits spacing and sizes to multiples of 8, with 4pt steps for fine details. Turn it into a small scale of named tokens, keep space inside groups smaller than space between them, put component sizes on the grid, and adjust the steps for small screens. The result is a layout that feels organised without anyone being able to say exactly why.
 
 @@@
 slug: aspect-ratios-explained
@@ -310,9 +304,6 @@ Plan for this when filming or designing:
 
 Keep the subject near the center of the frame, leave titles and logos inside a central “safe area”, and check each crop before exporting. Broadcast and streaming platforms also define title-safe areas, a margin of a few percent inside the frame where text is guaranteed not to be cut off by TVs or player controls.
 
-## Summary
-
-An aspect ratio describes shape, not size. Calculate missing dimensions with simple proportion, simplify any size by dividing by the greatest common divisor, crop or fit rather than stretch, and use CSS `aspect-ratio` to keep layouts stable. Knowing the common ratios and where they come from makes it easy to prepare images and video for any screen or platform.
 
 @@@
 slug: px-vs-rem-vs-em
@@ -408,7 +399,3 @@ Designers usually work in px in Figma; developers convert to rem when implementi
 - **vw / vh** are relative to the viewport; use them inside `clamp()` for fluid sizes, never alone for text. See our [viewport units guide](/blog/css-viewport-units-vw-vh-dvh/).
 - **ch** is the width of the “0” character; `max-width: 65ch` is a quick way to limit line length.
 - **pt** (points) belongs to print. 12pt = 16px at the CSS standard of 96 pixels per inch; our [design units guide](/blog/points-picas-pixels-design-units/) covers print units.
-
-## Summary
-
-Use rem for font sizes and most spacing so text respects user settings, em for things that should scale with their own text (button padding, icons, letter spacing) and for breakpoints, px for borders and shadows, and unitless numbers for line height. Avoid the 62.5% trick; dividing by 16 is simple enough.

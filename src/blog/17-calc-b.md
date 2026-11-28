@@ -100,9 +100,6 @@ On phones, line length is naturally short (around 35–45 characters at 16px acr
 4. Paragraph spacing about 1–1.5em.
 5. Test with real content, then check that nothing breaks with WCAG text-spacing overrides.
 
-## Summary
-
-Line height and line length decide whether text is comfortable to read. Use about 1.5 for body text, less for large headings, write it unitless, and keep lines between 45 and 75 characters with `max-width` in `ch`. Increase line height for longer lines and taller x-heights, align line heights to a 4px or 8px rhythm, and make sure layouts survive users increasing spacing.
 
 @@@
 slug: css-viewport-units-vw-vh-dvh
@@ -207,9 +204,6 @@ Percentage heights often “don’t work” because the parent has no explicit h
 - **Modal max height:** `max-height: 90dvh; overflow: auto;`.
 - **Square that fits the screen:** `width: 80vmin; height: 80vmin;`.
 
-## Summary
-
-vw and vh are percentages of the browser window: handy for full-screen layouts and fluid sizing, but risky alone. Use `svh` or `dvh` instead of `100vh` for mobile full-height sections, `100%` instead of `100vw` for full-width elements, `clamp()` with rem for text, and container query units for components that live in containers of different sizes.
 
 @@@
 slug: paper-sizes-iso-216-vs-us-letter
@@ -292,9 +286,6 @@ To design a print document in a pixel-based tool, multiply the size in inches by
 - **Credit card (ID-1):** 85.60 × 53.98 mm, standardised in ISO/IEC 7810; many membership cards and badges use it.
 - **Photo prints:** 4 × 6 in (10 × 15 cm), 5 × 7 in and 8 × 10 in.
 
-## Summary
-
-ISO A sizes all share a 1 : √2 ratio, so halving or doubling a sheet keeps its shape, and A0 is exactly one square metre. A4 (210 × 297 mm) is narrower and taller than US Letter (8.5 × 11 in). For documents that must print everywhere, design within 210 × 279 mm with generous margins, and use 300 DPI pixel sizes when preparing print artwork in pixel-based tools.
 
 @@@
 slug: screen-resolution-vs-viewport-vs-dpr
@@ -379,7 +370,3 @@ Many layout bugs only happen at a specific viewport width, DPR or zoom level. Wh
 - zoom level and OS scaling.
 
 The screen resolution checker’s “Copy report” button collects these details for a ticket. Browser DevTools also let you simulate specific viewport sizes and DPR values, which is the quickest way to reproduce a reported issue.
-
-## Summary
-
-Physical resolution is what the panel has; CSS screen size is physical resolution divided by the device pixel ratio; the viewport is the browser area your page actually gets. Design and code in CSS pixels, choose breakpoints based on content and common viewport widths, export images at display size × DPR (usually 2x), and include viewport and DPR details in every layout bug report. For the related print-and-screen density question, see [PPI vs DPI](/blog/ppi-vs-dpi-pixel-density/).

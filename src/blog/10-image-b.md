@@ -81,9 +81,6 @@ Rotation in 90° steps fixes sideways photos. A slightly tilted horizon needs a 
 4. Flip only images without text and where mirroring doesn’t misrepresent reality.
 5. Keep the original file.
 
-## Summary
-
-Photos appear sideways because cameras store pixels as captured and rely on an EXIF orientation tag to display them upright. When software ignores or strips that tag, the image turns. The permanent fix is to rotate the pixels themselves. Flipping is a separate, creative tool for directing attention, best avoided whenever text or real-world accuracy matters.
 
 @@@
 slug: base64-images-data-uris-when-to-use
@@ -177,9 +174,6 @@ Base64 also appears outside HTML and CSS. APIs sometimes return images as Base64
 
 Sometimes you have a Base64 string, from an API response, a database or a stylesheet, and need the actual image. Paste it into a decoder that detects the file type from its first bytes: PNG data starts with `iVBOR`, JPEG with `/9j/`, GIF with `R0lG` and WebP with `UklG`. Our [image to Base64 converter](/tools/image-to-base64/) works in both directions, entirely in your browser.
 
-## Summary
-
-Base64 turns binary images into text so they can live inside HTML, CSS or JSON, at the cost of about 33% extra size and losing separate caching. Inline only tiny images used in one place, use URL-encoded or inline SVG for vector icons, avoid data URIs in email, and link to normal files for everything else.
 
 @@@
 slug: svg-vs-png-when-to-convert
@@ -277,9 +271,6 @@ For icons and logos on your own website, SVG wins on size and sharpness. Optimis
 3. Is it going to a platform that doesn’t accept SVG? Export PNG at 2x the display size.
 4. Is it for print? Use the vector file (SVG, PDF or EPS) if the printer accepts it, or a PNG at 300 DPI.
 
-## Summary
-
-SVG is the better source format for logos, icons and simple graphics because it scales perfectly and stays small. PNG is the universal fallback for everywhere SVG isn’t accepted. Convert at the display size times two (or three for top-end phones), outline your fonts, keep transparency, and keep the SVG as your master file.
 
 @@@
 slug: favicon-sizes-guide
@@ -358,7 +349,3 @@ Browsers cache favicons aggressively, sometimes ignoring normal cache rules. If 
 ## Where to put the files
 
 Put favicon.ico in the site root (`/favicon.ico`), because some clients request it there without reading your HTML. The other files can live anywhere as long as the link tags and manifest point to them correctly, but keeping them all in the root is simplest.
-
-## Summary
-
-A modern website needs favicon.ico (with 16, 32 and 48 px images), a 32px PNG or an SVG favicon, a 180px Apple touch icon with a solid background, and 192/512px icons in the web manifest. Design a simplified mark that works at 16 pixels, test it in real tabs, and version the URL when you change it. If your source logo is vector, read [SVG vs PNG](/blog/svg-vs-png-when-to-convert/) to export clean PNG sizes.

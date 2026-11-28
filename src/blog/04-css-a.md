@@ -115,9 +115,6 @@ Two caveats:
 4. Use direction keywords (`to bottom right`) when the gradient must end in a corner.
 5. Test gradients on both light and dark mode if your site supports both.
 
-## Try it
-
-The fastest way to learn gradient syntax is to change values and watch the result. Our [CSS gradient generator](/tools/css-gradient-generator/) lets you add up to eight color stops, switch between linear, radial and conic, and copy production-ready code with a fallback included.
 
 @@@
 slug: css-box-shadow-guide-realistic-shadows
@@ -246,9 +243,6 @@ If you use [clip-path](/tools/clip-path-generator/) to cut a shape, `box-shadow`
 - **Focus ring:** `0 0 0 3px rgb(138 109 59 / 0.45)`
 - **Pressed button:** `inset 0 2px 4px rgb(0 0 0 / 0.15)`
 
-## Summary
-
-Good shadows are directional, soft, faint and consistent. Layer several shadows for realistic depth, define a small elevation scale, tint shadows to match your background, and avoid animating `box-shadow` directly. Experiment with values visually in the [box shadow generator](/tools/box-shadow-generator/) until the depth feels right.
 
 @@@
 slug: border-radius-guide-rounded-corners
@@ -454,7 +448,3 @@ We look at the soft-shadow alternative in our [neumorphism guide](/blog/neumorph
 - **Hero sections** with a single glass card on a vivid background.
 
 Where it works less well: dense data tables, long-form reading, and forms, where clarity matters more than atmosphere.
-
-## Summary
-
-Glassmorphism is transparency plus `backdrop-filter: blur()`, a light border and a soft shadow. It needs a colorful background to shine, a solid fallback for unsupported browsers, and careful attention to text contrast. Tune blur, transparency and saturation visually in the [glassmorphism generator](/tools/glassmorphism-generator/), then test on a real phone before you ship.

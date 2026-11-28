@@ -86,9 +86,6 @@ Metadata is usually small, from a few kilobytes up to tens of kilobytes, but lar
 4. Check before sending photos to strangers, such as marketplace buyers.
 5. Keep original files with metadata in your private archive.
 
-## Summary
-
-Photos carry EXIF, IPTC and XMP metadata that can reveal when, where and with what a picture was taken. Many large platforms strip it from public posts, but email, file-sharing and many smaller sites keep it. Check photos before sharing, remove GPS and personal fields from shared copies (losslessly where possible), and keep your originals intact.
 
 @@@
 slug: svg-optimization-guide
@@ -184,9 +181,6 @@ The icon then takes the text color of its parent, so it adapts to hover states, 
 
 For ongoing projects, automate optimization with **SVGO**, the standard open-source SVG optimizer, which is also built into many bundlers and icon tools. It has a large set of plugins, including path merging and transform flattening, with safe defaults. Use an online optimizer for one-off files, quick checks or learning what an optimizer changes.
 
-## Summary
-
-Exported SVGs carry editor metadata, excess precision and unnecessary structure. Removing metadata and editor attributes, rounding coordinates sensibly, dropping unused IDs and collapsing empty groups typically saves 20–60% with no visible change. Keep the viewBox and meaningful titles, check references before deleting IDs, and compare before and after. If you need a raster version afterwards, see [SVG vs PNG](/blog/svg-vs-png-when-to-convert/).
 
 @@@
 slug: modular-type-scales-explained
@@ -293,9 +287,6 @@ Turn the final sizes into named tokens:
 
 Names like `sm`, `base` and `xl` (as used by Tailwind CSS) are easy to remember and don’t need renaming if you change the ratio later.
 
-## Summary
-
-A modular type scale multiplies a base size by a fixed ratio to create harmonious, predictable font sizes. Choose a smaller ratio for dense interfaces and a larger one for editorial or marketing pages, keep the number of sizes small, use rem units, pair sizes with appropriate line heights, and make headings fluid between mobile and desktop.
 
 @@@
 slug: lorem-ipsum-history-and-alternatives
@@ -375,7 +366,3 @@ The same thinking applies to everything else in a mockup. Placeholder images sho
 | Headlines | Three words | The longest realistic headline |
 
 Treating placeholder content as a test suite, rather than decoration, catches most layout bugs before real users do.
-
-## Summary
-
-Lorem ipsum is scrambled Cicero from 45 BC, spread through Letraset sheets and desktop publishing into every design tool. It’s useful for early layout work and typography testing because it looks like text without being readable. But it hides real content problems, so use realistic lengths, test extremes and other languages, and replace it with real copy as early as you can.
