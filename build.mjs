@@ -93,7 +93,7 @@ function head({ title, desc, path, kw = [], schema = [], type = 'website', image
 <meta name="google-site-verification" content="3ewXG5aBPXLl4D3pGwPa8qpDPNNecMub9y9tapAzQB4"><meta name="theme-color" content="#141414"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <style>${minCss}</style>
 ${schema.map(ld).join('\n')}
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8593027639241511" crossorigin="anonymous"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5208810213442520" crossorigin="anonymous"></script>
 </head><body><a class="skip" href="#main">Skip to content</a>`;
 }
 const NAV = [[catUrl('color'), 'Color'], [catUrl('css'), 'CSS'], [catUrl('image'), 'Image'], [catUrl('gen'), 'Generators'], [catUrl('calc'), 'Calculators'], ['/about/', 'About']];
@@ -257,7 +257,7 @@ const lastmod = u => { if (u.startsWith('/tools/')) { const t = toolBy[u.split('
   const a = ARTICLES.find(x => u === `/blog/${x.slug}/`); if (a) return newest([gitDate(a.file), gitDate('src/seo.mjs')]);
   return newest([gitDate('build.mjs'), gitDate('src/seo.mjs')]); };
 writeFileSync(`${OUT}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${lastmod(u)}</lastmod><priority>${u === '/' ? '1.0' : u.startsWith('/tools/') ? '0.8' : '0.4'}</priority></url>`).join('\n')}\n</urlset>\n`);
-writeFileSync(`${OUT}/ads.txt`, 'google.com, pub-5208810213442520, DIRECT, f08c47fec0942fa0\ngoogle.com, pub-8593027639241511, DIRECT, f08c47fec0942fa0\n');
+writeFileSync(`${OUT}/ads.txt`, 'google.com, pub-5208810213442520, DIRECT, f08c47fec0942fa0\n');
 writeFileSync(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 writeFileSync(`${OUT}/site.webmanifest`, JSON.stringify({ name: BRAND, short_name: BRAND, start_url: '/', display: 'standalone', background_color: '#FAF7F2', theme_color: '#141414', icons: [{ src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' }, { src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }] }, null, 2));
 writeFileSync(`${OUT}/_headers`, `/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n\n/images/*\n  Cache-Control: public, max-age=31536000, immutable\n\n/*\n  Strict-Transport-Security: max-age=31536000; includeSubDomains\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n`);
